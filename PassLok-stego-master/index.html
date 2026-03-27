@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xml:lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>PassLok 图像隐写术</title>
+<meta name="Keywords" content="隐写术, F5, passlok, URSA, 浏览器, 加密, 解密, 对称, 公钥, 签名, AES, ECDH, Diffie, Hellman, 椭圆曲线, 高级, javascript, PGP, PRISM">
+<meta name="Description" content="PassLok 图像隐写术">
+<meta name="author" content="F. Ruiz">
+<meta name="robots" content="index">
+<meta name="viewport" content="width=device-width, minimum-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="passlok-touch-icon.png">
+<link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+
+<!--Default stylesheet containing the Light color scheme-->
+<link rel="stylesheet" href="style.css">
+
+<!--License notice and SSL force-->
+<script src="lib-extra/license.js"></script>
+
+<!--jpeg image steganography by Owen Campbell-Moore and others. https://github.com/owencm/js-steg. First jsstegencoder-1.0.js-->
+<script src="lib/jsstegencoder.js"></script>
+
+<!--jsstegdecoder-1.0.js. Edits to display warning on error or skip over certain errors-->
+<script src="lib/jsstegdecoder.js"></script>
+
+<!--jssteg-1.0.js. Also some edits for error handling-->
+<script src="lib/jssteg.js"></script>
+
+<!--seedable PRNG provided by Claude AI-->
+<script src="lib/prng.js"></script>
+
+<!--lz-string compression algorithm by Pieroxy. https://github.com/pieroxy/lz-string-->
+<script src="lib-extra/lz-string.js"></script>
+
+<!--DOMPurify, used to sanitize decrypted material before putting in DOM v3.0.1. https://github.com/cure53/DOMPurify-->
+<script src="lib-extra/purify.js"></script>
+
+<!--ORIGINAL PassLok-stego CODE, largely based on F5 by A. Westfeld 2001-->
+<script src="lib/plstego.js"></script>
+
+<!--this only loads two regular expressions: blackListExp and wordListExp, plus their lengths-->
+<script src="lib-extra/dictionary_en.js"></script>
+
+<!--code specific to this HTML document-->
+<script src="lib/main.js"></script>
+
+</head>
+
+<body>
+
+<!--Bottom navigation bar-->
+<div id="navBar">
+  <div class="navItem active" id="navEncode">嵌入</div>
+  <div class="navItem" id="navDecode">提取</div>
+</div>
+
+<!--Encode screen-->
+<div id="encodeScr">
+<div id="leftPanel">
+<h3>PassLok 图像隐写术</h3><p>&copy; F. Ruiz 2025</p>
+&nbsp;
+  <button class="cssbutton" id="encodePNGBtn" value="PNG 隐藏" title="将框中内容隐藏到 PNG 图像中 (alt-P)" accesskey="p">隐藏到 PNG</button>
+  &nbsp;
+  <button class="cssbutton" id="encodeJPGBtn" value="JPG 隐藏" title="将框中内容隐藏到 JPG 图像中 (alt-J)" accesskey="j">隐藏到 JPG</button>
+  &nbsp;
+  <button class="cssbutton" id="appendBtn" value="文件尾追加" title="将框中内容追加到图像文件尾 (alt-A)" accesskey="a">文件尾追加</button>
+  &nbsp;
+  <button class="cssbutton" id="clearBtn" value="清空" title="清空框 (alt-C)" accesskey="c">清空</button>
+  &nbsp;
+  <button class="cssbutton" id="downloadBtn" value="下载" title="下载处理后的图像" disabled>下载</button>
+  <br>
+  <br>
+
+<table>
+    <tr>
+      <td width="33%">
+<label for="imageFile" title="打开对话框选择封面图像 (alt-L)" accesskey="l"><span class="cssbutton">加载封面图像</span></label>
+  <input type='file' id='imageFile'/>
+      </td>
+    <td width="100%">
+    <input type="password" class="cssbox left" id="imagePwd" title="使用密码以提高不可检测性" placeholder="可选密码"/>
+    </td>
+    <td width="0%">
+    <img id='showKey' class="field-icon" src="" title="点击此按钮显示/隐藏密钥">
+    </td>
+    </tr>
+    </table>
+  <br>
+  <br>&nbsp;&nbsp;
+  <!--input type='checkbox' id='showPwdMode' title="勾选此选项以查看密码">&nbsp;显示密码&nbsp;&nbsp;-->
+  <input type='checkbox' id='compressedMode' title="勾选此选项以使用压缩，提取时也需勾选" checked>&nbsp;压缩&nbsp;&nbsp;
+  <input type='checkbox' id='smartPwdMode' title="勾选此选项以使用智能密码扩展，提取时也需勾选">&nbsp;智能密码
+  <br>
+  <br>
+  <!--工具栏：仅保留图片和文件导入功能-->
+  <div id="toolBar1">
+    <div id="toolBar2">
+<label for="imgFile">
+<img class="intLink" title="插入图像" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAMAAABhEH5lAAAAbFBMVEUAAAAAAAAmJibm5uaJiYnZ2dnn5+e5ubmBgYHNzc3z8/Pr6+vW1ta2trZ/f3/y8vLQ0NDPz8/Dw8OgoKCOjo54eHgcHBwGBgb+/v7T09PIyMi+vr6srKyEhIRqampiYmJbW1tPT08qKioRERGLOctyAAAAAXRSTlMAQObYZgAAAHJJREFUGNOtzkkShCAQRNFKbLsVsZ3nWe9/R8EAYeHSv6u3qEh6qo0/TkUiKULNbCglfZGSjf0vCvWZLTmxwBBXVGG1NO2D+hoIQ6IHmrKrciJDfgxIBGbPId12E//pUjOiyHydCGtFyQG3kWTcc4ro1U7vPAUU4TAxJQAAAABJRU5ErkJggg==" />
+</label>
+<input type="file" id="imgFile" />
+<label for="mainFile">
+<img class="intLink" title="加载文件" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAMAAABhEH5lAAAATlBMVEUAAAAAAAD19fVcXFwbGxsTExP8/PzT09NxcXFaWlo4ODg1NTUEBAT5+fnw8PDr6+vU1NTIyMi+vr6Xl5dsbGxnZ2dXV1dISEghISEMDAw0f0rSAAAAAXRSTlMAQObYZgAAAFBJREFUGNO9yEkOgCAQBMBmUxDc9/9/VJ2EjgkHb9axcJuceqQRtMq4aAdWkDr6xtW5jJRFx2MBu23fdS7eG6Vz0U8VytrKmhMnVoDQlOfbBQLIAl4FF2fyAAAAAElFTkSuQmCC" />
+</label>
+<input type="file" id="mainFile" />
+</div>
+  </div>
+  <div id="imageListBox" class="cssbox image-list-container" contenteditable="false"></div>
+  <div id="mainBox" contenteditable="true" class="cssbox" placeholder="在这里输入你想隐藏的文本内容..."></div>
+</div>
+<div id="rightPanel">
+  <br>
+  <br>
+  <div id="imageMsg"></div>
+  <br>
+  <br>
+  <div id="previewContainer" style="display: none;">
+    <div class="cover-image-list-item">
+      <img id="preview" src="" style="max-width: 100%;"/>
+      <span id="previewFilename" class="image-filename"></span>
+    </div>
+  </div>
+</div>
+</div>
+
+<!--Decode screen-->
+<div id="decodeScr" style="display: none;">
+<div id="leftPanel">
+<h3>PassLok 图像隐写术</h3><p>&copy; F. Ruiz 2025</p>
+&nbsp;
+  <button class="cssbutton" id="decodeBtn" value="提取" title="提取图像中隐藏的内容并放入框中 (alt-R)" accesskey="r">提取</button>
+  &nbsp;
+  <button class="cssbutton" id="clearBtnDecode" value="清空" title="清空框 (alt-C)" accesskey="c">清空</button>
+  <br>
+  <br>
+
+<table>
+    <tr>
+      <td width="33%">
+<label for="imageFileDecode" title="打开对话框选择要提取的图像 (alt-L)" accesskey="l"><span class="cssbutton">加载图像</span></label>
+  <input type='file' id='imageFileDecode' style="display: none;"/>
+      </td>
+    <td width="100%">
+    <input type="password" class="cssbox left" id="imagePwdDecode" title="使用密码以提高不可检测性" placeholder="可选密码"/>
+    </td>
+    <td width="0%">
+    <img id='showKeyDecode' class="field-icon" src="" title="点击此按钮显示/隐藏密钥">
+    </td>
+    </tr>
+    </table>
+  <br>
+  <br>&nbsp;&nbsp;
+  <input type='checkbox' id='compressedModeDecode' title="勾选此选项以使用压缩，提取时也需勾选" checked>&nbsp;压缩&nbsp;&nbsp;
+  <input type='checkbox' id='smartPwdModeDecode' title="勾选此选项以使用智能密码扩展，提取时也需勾选">&nbsp;智能密码
+  <br>
+  <br>
+  <div id="mainBoxDecode" contenteditable="true" class="cssbox" placeholder="提取的内容将显示在这里。"></div>
+</div>
+<div id="rightPanel">
+  <br>
+  <br>
+  <div id="imageMsgDecode"></div>
+  <br>
+  <br>
+  <div id="previewContainerDecode" style="display: none;">
+    <div class="cover-image-list-item">
+      <img id="previewDecode" src="" style="max-width: 100%;"/>
+      <span id="previewFilenameDecode" class="image-filename"></span>
+    </div>
+  </div>
+</div>
+</div>
+
+
+
+<!--Body script: window reformatting, button event listeners-->
+<script src="lib/bodyscript.js"></script>
+
+<script>
+// Register service worker for offline support
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('/sw.js')
+      .then(function(registration) {
+        console.log('ServiceWorker registered:', registration.scope);
+      })
+      .catch(function(error) {
+        console.log('ServiceWorker registration failed:', error);
+      });
+  });
+} else {
+  console.log('ServiceWorker not supported');
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,488 @@
+html {
+	-webkit-text-size-adjust: 100%;
+}
+body {
+	font-family: Sans-Serif;
+	margin-left: 1%;
+	margin-right: 1%;
+	overflow: auto;
+	background-color: #FFFFFF;
+	color: #000000;
+}
+.cssbutton {
+	-webkit-border-radius: 10px;
+	-moz-border-radius: 10px;
+	border-radius: 10px;
+	font-family: Arial;
+	font-size: 18px;
+	padding: 12px;
+	text-decoration: none;
+	border: 0px;
+	margin-right: -2px;
+	color: #666666;
+	background: #e6e6e6;
+}
+.cssbutton:hover {
+	text-decoration: none;
+	cursor: pointer;
+	background: #c4c4c4;
+}
+.cssbox {
+	-webkit-border-radius: 15px;
+	-moz-border-radius: 15px;
+	border-radius: 15px;
+	font-size: medium;
+	padding: 15px;
+	text-decoration: none;
+	width: 100%;
+	-webkit-appearance: none;
+	box-sizing: border-box;
+	-webkit-box-sizing: border-box;
+	-moz-box-sizing: border-box;
+	-webkit-box-shadow: none;
+	-moz-box-shadow: none;
+	box-shadow: none;
+	color: #000000;
+	background: #fffff5;
+	border: 1px solid #dedede;
+	overflow: auto;
+}
+.field-icon {
+  margin-left: -30px;
+  height: 16px;
+  z-index: 2;
+}
+.helpitem {
+	font-size: medium;
+	cursor: pointer;
+	padding: 1px;
+}
+.helpitem:hover {
+	background-color: #eeeeee;
+}
+.helptext {
+	font-size: medium;
+	display: none;
+}
+.blink {
+	-webkit-animation: blink .75s linear infinite;
+	-moz-animation: blink .75s linear infinite;
+	-ms-animation: blink .75s linear infinite;
+	-o-animation: blink .75s linear infinite;
+	animation: blink .75s linear infinite;
+	color: cyan;
+}
+ @-webkit-keyframes blink {
+ 0% {
+opacity: 1;
+}
+ 50% {
+opacity: 1;
+}
+ 50.01% {
+opacity: 0;
+}
+ 100% {
+opacity: 0;
+}
+}
+ @-moz-keyframes blink {
+ 0% {
+opacity: 1;
+}
+ 50% {
+opacity: 1;
+}
+ 50.01% {
+opacity: 0;
+}
+ 100% {
+opacity: 0;
+}
+}
+ @-ms-keyframes blink {
+ 0% {
+opacity: 1;
+}
+ 50% {
+opacity: 1;
+}
+ 50.01% {
+opacity: 0;
+}
+ 100% {
+opacity: 0;
+}
+}
+ @-o-keyframes blink {
+ 0% {
+opacity: 1;
+}
+ 50% {
+opacity: 1;
+}
+ 50.01% {
+opacity: 0;
+}
+ 100% {
+opacity: 0;
+}
+}
+ @keyframes blink {
+ 0% {
+opacity: 1;
+}
+ 50% {
+opacity: 1;
+}
+ 50.01% {
+opacity: 0;
+}
+ 100% {
+opacity: 0;
+}
+}
+#toolBar1 {
+	padding-top: 10px;
+	padding-bottom: 10px;
+	padding-left: 10px;
+	padding-right: 10px;
+	border-top-left-radius: 15px;
+	border-top-right-radius: 15px;
+	background: #e6e6e6;
+	overflow: hidden;
+	min-height: 70px;
+	box-sizing: border-box;
+	border: 2px solid #4CAF50;
+	border-bottom: none;
+	box-shadow: 0 0 8px rgba(76, 175, 80, 0.3);
+}
+#toolBar1 select {
+	font-size: 10px;
+	width: 80px;
+	padding: 4px;
+	border-radius: 8px;
+}
+.intLink {
+	width: 48px;
+	height: 48px;
+	cursor: pointer;
+	margin: 5px;
+}
+#mainBox, #mainBoxDecode {
+	width: 100%;
+	padding: 12px;
+	border-top-left-radius: 0;
+	border-top-right-radius: 0;
+	margin-top: 0;
+	clear: both;
+	border-top: none;
+	border: 2px solid #4CAF50;
+	border-top: none;
+	box-shadow: 0 4px 8px rgba(76, 175, 80, 0.3);
+}
+[contenteditable=true]:empty:before{
+  content: attr(placeholder);
+  display: block; /* For Firefox */
+  color: #999999;
+}
+
+#mainScr {
+	display: block;
+}
+#leftPanel {
+	width: 45%;
+	height: 100%;
+	float: left;
+}
+#imageFile {
+	display: none;
+}
+#imagePwd {
+	width: 100%;
+	padding: 5px;
+}
+#imgFile {
+	display: none;
+}
+#mainFile {
+	display: none;
+}
+#rightPanel {
+	width: 50%;
+	height: 100%;
+	float: right;
+}
+#imageMsg {
+	min-height: 30px;
+}
+
+/* Responsive design for mobile devices */
+@media (max-width: 768px) {
+	/* Stack panels vertically */
+	#leftPanel, #rightPanel {
+		width: 100%;
+		float: none;
+		height: auto;
+		min-height: 400px;
+	}
+	
+	/* Adjust button size for touch */
+	.cssbutton {
+		font-size: 16px;
+		padding: 10px;
+		margin: 5px 2px;
+	}
+	
+	/* Adjust toolbar for mobile */
+	#toolBar1 {
+		overflow-x: auto;
+		white-space: nowrap;
+		padding-bottom: 5px;
+	}
+	
+	#toolBar1 select {
+		font-size: 12px;
+		width: 70px;
+		padding: 3px;
+	}
+	
+	/* Adjust input fields */
+	.cssbox {
+		padding: 12px;
+		font-size: 16px;
+	}
+	
+	/* Adjust navigation bar */
+	.navItem {
+		padding: 12px;
+		font-size: 16px;
+	}
+	
+	/* Adjust main content margin */
+	#encodeScr, #decodeScr {
+		margin-bottom: 60px;
+	}
+	
+	/* Make sure images fit on screen */
+	#preview, #previewDecode {
+		max-width: 100%;
+		height: auto;
+	}
+	
+	/* Adjust table layout */
+	table {
+		width: 100%;
+		table-layout: fixed;
+	}
+	
+	table td {
+		width: 33%;
+		padding: 2px;
+	}
+	
+	/* Adjust password input */
+	#imagePwd, #imagePwdDecode {
+		font-size: 16px;
+		padding: 8px;
+	}
+	
+	/* Adjust checkbox labels */
+	input[type="checkbox"] {
+		transform: scale(1.2);
+		margin-right: 8px;
+	}
+	
+	/* Hide some elements on mobile if needed */
+	#toolBar2 {
+		overflow-x: auto;
+		white-space: nowrap;
+		padding-bottom: 5px;
+	}
+}
+
+#helpScr {
+	max-width: 1200px;
+	margin-left: auto;
+	margin-right: auto;
+	display: none;
+}
+#helpHeading {
+	color: green;
+	font-size: x-large;
+}
+#help2mainBtnTop {
+	float: left;
+}
+#canary {
+	float: left;
+}
+#help2mainBtnBottom {
+	float: left;
+}
+
+/* Bottom navigation bar */
+#navBar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: #e6e6e6;
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 0;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+}
+
+.navItem {
+  flex: 1;
+  text-align: center;
+  padding: 15px;
+  cursor: pointer;
+  font-size: 18px;
+  color: #666666;
+  transition: all 0.3s ease;
+}
+
+.navItem:hover {
+  background-color: #c4c4c4;
+}
+
+.navItem.active {
+  background-color: #4CAF50;
+  color: white;
+}
+
+/* Adjust main content to account for bottom nav */
+#encodeScr, #decodeScr {
+  margin-bottom: 70px;
+}
+
+/* Make sure the panels fit properly */
+#leftPanel, #rightPanel {
+  height: auto;
+  min-height: calc(100vh - 150px);
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+/* 图片列表视图样式 */
+.image-list-item {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  margin: 5px 0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+}
+
+.image-list-item img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-right: 12px;
+}
+
+.image-filename {
+  font-size: 14px;
+  color: #333;
+  word-break: break-all;
+}
+
+/* 封面图片列表项样式 */
+.cover-image-list-item {
+  display: flex;
+  flex-direction: column;
+  padding: 15px;
+  margin: 5px 0;
+  border: 2px solid #4CAF50;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  box-shadow: 0 2px 8px rgba(76, 175, 80, 0.2);
+}
+
+.cover-image-list-item img {
+  max-width: 100%;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+/* 图片列表容器样式 */
+.image-list-container {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  border-bottom: none;
+  margin-bottom: 0;
+  min-height: 50px;
+  padding: 10px;
+}
+
+.image-list-container:empty {
+  display: none;
+}
+
+/* 文件列表项样式 */
+.file-list-item {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  margin: 5px 0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #f0f8ff;
+}
+
+.file-list-item a {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: #333;
+  width: 100%;
+}
+
+.file-list-item a:hover {
+  color: #4CAF50;
+}
+
+.file-icon {
+  font-size: 24px;
+  margin-right: 10px;
+}
+
+/* 调整主文本框的边框 */
+#mainBox {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  margin-top: 0;
+}
+
+/* 当有图片列表时，主文本框的上边框取消 */
+.image-list-container + #mainBox {
+  border-top: none;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+/* 下载按钮样式 */
+#downloadBtn {
+  transition: all 0.3s ease;
+}
+
+#downloadBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#downloadBtn:not(:disabled) {
+  background-color: #4CAF50;
+  color: white;
+  opacity: 1;
+  cursor: pointer;
+}
+
+#downloadBtn:not(:disabled):hover {
+  background-color: #45a049;
+}
